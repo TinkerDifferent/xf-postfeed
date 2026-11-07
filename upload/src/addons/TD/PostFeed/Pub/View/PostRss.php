@@ -10,16 +10,24 @@ class PostRss extends View
 {
 	public function renderRss()
 	{
+		if (isset($this->params['rss']))
+		{
+			return $this->params['rss'];
+		}
+
 		$app = \XF::app();
 		$router = $app->router('public');
+
+		/** @var \XF\Entity\Forum|null $forum */
+		$forum = $this->params['forum'];
 
 		$feed = new Feed();
 		FeedHelper::setupFeed(
 			$feed,
-			$app->options()->boardTitle . ': ' . \XF::phrase('new_posts'),
+			$app->options()->boardTitle . ': ' . ($forum ? $forum->title : \XF::phrase('new_posts')),
 			'',
-			$router->buildLink('canonical:whats-new/posts/index.rss'),
-			$router->buildLink('canonical:whats-new/posts')
+			$router->buildLink('canonical:whats-new/posts/index.rss', null, $forum ? ['forum' => $forum->node_id] : []),
+			$forum ? $router->buildLink('canonical:forums', $forum) : $router->buildLink('canonical:whats-new/posts')
 		);
 
 		/** @var \XF\Entity\Post $post */
@@ -70,6 +78,13 @@ class PostRss extends View
 			$feed->addEntry($entry);
 		}
 
-		return $feed->orderByDate()->export('rss', true);
+		$rss = $feed->orderByDate()->export('rss', true);
+
+		if ($this->params['cache'])
+		{
+			$this->params['cache']->save($this->params['cacheKey'], $rss, 300);
+		}
+
+		return $rss;
 	}
 }
