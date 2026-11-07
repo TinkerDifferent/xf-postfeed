@@ -5,4 +5,9 @@
     <replace><![CDATA[<link rel="alternate" type="application/rss+xml" title="{{ phrase('rss_feed_for_x', {'title': phrase('new_posts')})|for_attr }}" href="{{ link('canonical:whats-new/posts/index.rss') }}" />
 	$0]]></replace>
   </modification>
+  <modification type="public" template="forum_view" modification_key="td_postfeed_forum_head_link" description="Advertise the forum's own post feed" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:head option="rss_forum">]]></find>
+    <replace><![CDATA[<xf:head option="td_postfeed_forum"><link rel="alternate" type="application/rss+xml" title="{{ phrase('new_posts') }}: {$forum.title}" href="{{ link('canonical:whats-new/posts/index.rss', null, {'forum': $forum.node_id}) }}" /></xf:head>
+$0]]></replace>
+  </modification>
 </template_modifications>
