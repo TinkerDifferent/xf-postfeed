@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="td_postfeed_head_link" description="Advertise the post feed to feed readers" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:foreach loop="$head" value="$headTag">]]></find>
+    <replace><![CDATA[<link rel="alternate" type="application/rss+xml" title="{{ phrase('rss_feed_for_x', {'title': phrase('new_posts')})|for_attr }}" href="{{ link('canonical:whats-new/posts/index.rss') }}" />
+	$0]]></replace>
+  </modification>
+</template_modifications>
